@@ -1,0 +1,14 @@
+{
+	"autodeskProduct":	"Fusion",
+	"type":	"addin",
+	"id":	"aa9f7de7-ee39-42f1-8fa1-32e4157b0ad1",
+	"author":	"Ed Johnson (fork of AnyShortcut by Thomas Axelsson)",
+	"description":	{
+		"":	"Always-on command capture with persistent assigned shortcuts for Autodesk Fusion. Fork of AnyShortcut by Thomas Axelsson."
+	},
+	"version":	"1.2.0",
+	"runOnStartup":	true,
+	"supportedOS":	"windows|mac",
+	"editEnabled": true,
+	"iconFilename": "AnyShortcutPlusAppIcon.png"
+}
