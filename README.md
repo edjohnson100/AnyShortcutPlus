@@ -109,12 +109,25 @@ A few things to be aware of:
 
 ## Installation
 
-1. Download the add-in from the [Releases](https://github.com/edjohnson100/AnyShortcutPlus/releases) page.
-2. Unpack into your `API\AddIns` folder (see [Autodesk's guide](https://knowledge.autodesk.com/support/fusion-360/troubleshooting/caas/sfdcarticles/sfdcarticles/How-to-install-an-ADD-IN-and-Script-in-Fusion-360.html)).
-3. The folder must be named exactly `AnyShortcutPlus` with no suffix.
-4. The **Utilities → AnyShortcut+** panel will appear automatically on next launch.
+Download `AnyShortcutPlus.zip` from the [Releases](https://github.com/edjohnson100/AnyShortcutPlus/releases) page and extract the `AnyShortcutPlus` folder. Then choose one of the two options below.
 
-To temporarily disable, press **Shift+S** in Fusion, go to the *Add-Ins* tab, select AnyShortcut+, and click Stop.
+### Option 1: Install in the Default Fusion Directory
+
+1. Move the `AnyShortcutPlus` folder into your Fusion add-ins directory:
+   - **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\Addins`
+   - **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/Addins`
+2. Press **Shift+S** in Fusion to open the **Scripts and Add-Ins** dialog.
+3. Select the **Add-Ins** tab. You should see **AnyShortcutPlus** in the list. Check **Run on Startup**, then click **Run**.
+
+### Option 2: Install in a Custom Directory
+
+1. Place the `AnyShortcutPlus` folder anywhere you like (e.g. `Documents\Fusion_Tools\AnyShortcutPlus`).
+2. Press **Shift+S** in Fusion to open the **Scripts and Add-Ins** dialog.
+3. Click the **+** icon next to the search box and select **Script or add-in from device**.
+4. Navigate to your folder, select `AnyShortcutPlus`, and click **Select Folder**.
+5. Select the **Add-Ins** tab. You should see **AnyShortcutPlus** listed. Check **Run on Startup**, then click **Run**.
+
+The **Utilities → AnyShortcut+** panel will appear immediately. To temporarily disable the add-in, press **Shift+S**, go to the **Add-Ins** tab, select AnyShortcut+, and click **Stop**.
 
 ---
 
