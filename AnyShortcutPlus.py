@@ -95,6 +95,58 @@ termination_funcs_ = []
 termination_handler_info_ = None
 
 
+def _is_valid_command_definition(cmd_def):
+    if cmd_def is None:
+        return False
+    try:
+        return bool(getattr(cmd_def, 'isValid', True))
+    except Exception:
+        return False
+
+
+def _get_command_definition_id(cmd_def):
+    if not _is_valid_command_definition(cmd_def):
+        return None
+    try:
+        return cmd_def.id
+    except Exception:
+        return None
+
+
+def _get_command_definition_name(cmd_def):
+    if not _is_valid_command_definition(cmd_def):
+        return None
+    try:
+        return cmd_def.name
+    except Exception:
+        return None
+
+
+def _prune_invalid_history():
+    if not cmd_def_history_:
+        return
+
+    cleaned_history = deque()
+    cleaned_controls = deque()
+
+    for cmd_def, cmd_control in zip(cmd_def_history_, cmd_controls_):
+        if not _is_valid_command_definition(cmd_def):
+            try:
+                if cmd_control is not None:
+                    cmd_control.deleteMe()
+            except Exception:
+                pass
+            continue
+        cleaned_history.append(cmd_def)
+        cleaned_controls.append(cmd_control)
+
+    if len(cleaned_history) != len(cmd_def_history_) or len(cleaned_controls) != len(cmd_controls_):
+        cmd_def_history_.clear()
+        cmd_controls_.clear()
+        cmd_def_history_.extend(cleaned_history)
+        cmd_controls_.extend(cleaned_controls)
+
+
 def _ensure_icon(cmd_def):
     # Commands without icons cannot have shortcuts, so add one if needed.
     # Maybe because the "Pin to" options in the same menu would fail?
@@ -106,9 +158,17 @@ def _ensure_icon(cmd_def):
 
 
 def save_history():
+    _prune_invalid_history()
+
+    command_ids = []
+    for cmd_def in cmd_def_history_:
+        cmd_id = _get_command_definition_id(cmd_def)
+        if cmd_id:
+            command_ids.append(cmd_id)
+
     data = {
         'version': 1,
-        'command_ids': [cd.id for cd in cmd_def_history_],
+        'command_ids': command_ids,
         'assigned_ids': list(assigned_cmd_ids_),
     }
     try:
@@ -133,6 +193,8 @@ def load_history():
         cmd_def = ui_.commandDefinitions.itemById(cmd_id)
         if cmd_def is None:
             print(f'AnyShortcut+: skipping unknown command ID: {cmd_id}')
+            continue
+        if not _is_valid_command_definition(cmd_def):
             continue
         if cmd_def in cmd_def_history_:
             continue
@@ -163,10 +225,14 @@ def command_starting_handler(args):
     event_args = adsk.core.ApplicationCommandEventArgs.cast(args)
     cmd_def = event_args.commandDefinition
 
+    cmd_id = _get_command_definition_id(cmd_def)
+    if cmd_id is None:
+        return
+
     # Skip our own panel buttons and SelectCommand (Fusion auto-fires SelectCommand
     # when returning to idle/pointer mode after any command completes).
-    if (cmd_def.id.startswith('thomasa88_anyShortcut') or
-            cmd_def.id == 'SelectCommand'):
+    if (cmd_id.startswith('thomasa88_anyShortcut') or
+            cmd_id == 'SelectCommand'):
         return
 
     if cmd_def not in cmd_def_history_:
@@ -220,8 +286,11 @@ def manage_assigned_created_handler(args):
     seen_ids = set()
     candidates = []
     for cmd_def in cmd_def_history_:
-        if cmd_def.id not in seen_ids:
-            seen_ids.add(cmd_def.id)
+        if not _is_valid_command_definition(cmd_def):
+            continue
+        cmd_id = _get_command_definition_id(cmd_def)
+        if cmd_id and cmd_id not in seen_ids:
+            seen_ids.add(cmd_id)
             candidates.append(cmd_def)
     for cmd_id in assigned_cmd_ids_:
         if cmd_id not in seen_ids:
@@ -244,11 +313,14 @@ def manage_assigned_created_handler(args):
         changed = False
         for i, cmd_def in enumerate(candidates):
             checked = cmd_inputs.itemById(f'cmd_{i}').value
-            if checked and cmd_def.id not in assigned_cmd_ids_:
+            cmd_id = _get_command_definition_id(cmd_def)
+            if cmd_id is None:
+                continue
+            if checked and cmd_id not in assigned_cmd_ids_:
                 _add_to_assigned(cmd_def)
                 changed = True
-            elif not checked and cmd_def.id in assigned_cmd_ids_:
-                _remove_from_assigned(cmd_def.id)
+            elif not checked and cmd_id in assigned_cmd_ids_:
+                _remove_from_assigned(cmd_id)
                 changed = True
         if changed:
             save_history()
