@@ -1,10 +1,21 @@
 # ![](AnyShortcutPlusAppIcon.png) 
 
 # AnyShortcut+
+**Version:** 1.3.1
+
+**Author:** Ed Johnson (Making With An EdJ) *(fork of AnyShortcut by Thomas Axelsson)*
 
 AnyShortcut+ is a fork of Thomas Axelsson's [AnyShortcut](https://github.com/thomasa88/AnyShortcut) add-in for Autodesk® Fusion™, extended with always-on command capture, persistent assigned shortcuts, and enhanced command discovery. It makes it easy to assign keyboard shortcuts to commands that aren't normally accessible through the toolbar — things buried in right-click context menus, or commands that only appear under specific conditions. It also includes a handful of built-in commands for things Fusion can't easily expose on its own (like *Look At Sketch*).
 
 If you run into issues, check the [Fusion Quirks](#fusion-quirks) section first.
+
+---
+
+## ✨ What's New in v1.3.1
+
+* **History cleanup:** Pruned deleted `CommandDefinitions` from command history so stale entries no longer accumulate.
+
+*For older release notes, please see the **[CHANGELOG](CHANGELOG.md)**.*
 
 ---
 
@@ -109,25 +120,31 @@ A few things to be aware of:
 
 ## Installation
 
-Download `AnyShortcutPlus.zip` from the [Releases](https://github.com/edjohnson100/AnyShortcutPlus/releases) page and extract the `AnyShortcutPlus` folder. Then choose one of the two options below.
+### Manual Installation Options
 
-### Option 1: Install in the Default Fusion Directory
+This add-in requires a quick manual installation. You can choose to install it in Fusion's default directory or a custom folder of your choice.
 
-1. Move the `AnyShortcutPlus` folder into your Fusion add-ins directory:
-   - **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\Addins`
-   - **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/Addins`
-2. Press **Shift+S** in Fusion to open the **Scripts and Add-Ins** dialog.
-3. Select the **Add-Ins** tab. You should see **AnyShortcutPlus** in the list. Check **Run on Startup**, then click **Run**.
+#### Option 1: Install in the Default Fusion Directory
+1. **Download:** Download the latest release ZIP (`AnyShortcutPlus-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/AnyShortcutPlus/releases/latest) and extract the `AnyShortcutPlus` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [AnyShortcutPlus Main Branch](https://github.com/edjohnson100/AnyShortcutPlus/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `AnyShortcutPlus-main` to `AnyShortcutPlus` — Fusion requires the folder name to match the add-in name exactly.)*
+2. **Move the Folder:** Move the entire `AnyShortcutPlus` folder into your native Fusion Add-Ins directory:
+   * **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\AddIns`
+     * *Note: This path is hidden by default in Windows. Copy and paste the entire path above into the File Explorer address bar to navigate there directly, bypassing the need to toggle hidden files/folders on.*
+   * **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns`
+     * *Note: `~/Library` is hidden by default on macOS as well. In Finder, press `Cmd+Shift+G` (Go to Folder), paste the path above, and press Enter to navigate there directly.*
+3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
+4. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **AnyShortcutPlus** in the list of add-ins. You may want to check the **Run on startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
 
-### Option 2: Install in a Custom Directory
+#### Option 2: Install in a Custom Directory
+1. **Download:** Download the latest release ZIP (`AnyShortcutPlus-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/AnyShortcutPlus/releases/latest) and extract the `AnyShortcutPlus` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [AnyShortcutPlus Main Branch](https://github.com/edjohnson100/AnyShortcutPlus/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `AnyShortcutPlus-main` to `AnyShortcutPlus` — Fusion requires the folder name to match the add-in name exactly.)*
+2. **Organize:** Create a dedicated folder on your computer for your Fusion tools (e.g., `Documents\Fusion_Tools`) and move the `AnyShortcutPlus` folder inside it.
+3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
+4. **Add the Add-in:** Click the grey **"+"** icon next to the search box at the top of the dialog and select **Script or add-in from device**.
+5. **Locate:** Navigate to your custom folder, select the `AnyShortcutPlus` folder, and click **Select Folder**.
+6. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **AnyShortcutPlus** in the list of add-ins. You may want to check the **Run on startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
 
-1. Place the `AnyShortcutPlus` folder anywhere you like (e.g. `Documents\Fusion_Tools\AnyShortcutPlus`).
-2. Press **Shift+S** in Fusion to open the **Scripts and Add-Ins** dialog.
-3. Click the **+** icon next to the search box and select **Script or add-in from device**.
-4. Navigate to your folder, select `AnyShortcutPlus`, and click **Select Folder**.
-5. Select the **Add-Ins** tab. You should see **AnyShortcutPlus** listed. Check **Run on Startup**, then click **Run**.
-
-The **Utilities → AnyShortcut+** panel will appear immediately. To temporarily disable the add-in, press **Shift+S**, go to the **Add-Ins** tab, select AnyShortcut+, and click **Stop**.
+The **Utilities → AnyShortcut+** panel will appear immediately. To temporarily disable the add-in, press `Shift + S`, go to the **Add-Ins** tab, select **AnyShortcutPlus**, and click **Stop**.
 
 ---
 
@@ -170,3 +187,14 @@ Originally created by [Thomas Axelsson](https://github.com/thomasa88/AnyShortcut
   * MIT license; Repeat last command; restructured menus
 * v 0.3.0
   * View orientation commands
+
+---
+
+## ❤️ Support the Maker (and Lucy!)
+
+I develop these tools to improve my own workflows and love sharing them with the community. If you find AnyShortcut+ useful and want to say thanks, feel free to **[buy Lucy a dog treat on Ko-fi](https://ko-fi.com/makingwithanedj)**!
+
+***
+
+*Happy Making!*
+*— EdJ*
